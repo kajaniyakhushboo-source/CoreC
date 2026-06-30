@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoreC — Learn Without Limits. Earn Without Cost.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#FFFFFF;
+    --gray:#F5F5F7;
+    --blue:#DCEEFF;
+    --sage:#E7F4EC;
+    --lav:#F3EEFF;
+    --ink:#1C1E22;
+    --ink-soft:#5B6068;
+    --line:#E7E8EC;
+    --blue-deep:#2E6FB0;
+    --sage-deep:#2E8B57;
+    --lav-deep:#6D5BD0;
+    --radius:20px;
+    --shadow:0 8px 30px rgba(28,30,34,0.06);
+    --shadow-hover:0 16px 40px rgba(28,30,34,0.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,.brand{font-family:'Manrope',sans-serif;}
+  a{text-decoration:none;color:inherit;}
+  img,svg{display:block;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;max-width:1240px;margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-0.02em;}
+  .ring-c{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    background:conic-gradient(var(--blue-deep) 0deg 270deg, var(--line) 270deg 360deg);}
+  .ring-c span{width:28px;height:28px;border-radius:50%;background:var(--white);display:grid;place-items:center;
+    font-size:14px;font-weight:800;color:var(--blue-deep);}
+  .nav-links{display:flex;gap:30px;align-items:center;}
+  .nav-links a{font-size:14.5px;font-weight:500;color:var(--ink-soft);transition:color .2s;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-actions{display:flex;align-items:center;gap:14px;}
+  .lang-pill{font-size:13px;font-weight:600;color:var(--ink-soft);background:var(--gray);padding:8px 14px;border-radius:999px;}
+  .btn{padding:11px 22px;border-radius:999px;font-weight:600;font-size:14px;transition:all .2s ease;}
+  .btn-primary{background:var(--ink);color:var(--white);}
+  .btn-primary:hover{background:var(--blue-deep);transform:translateY(-1px);}
+  .btn-ghost{color:var(--ink);border:1px solid var(--line);}
+  .btn-ghost:hover{background:var(--gray);}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--gray) 0%, var(--white) 75%);padding:90px 0 70px;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--sage-deep);
+    background:var(--sage);padding:7px 14px;border-radius:999px;margin-bottom:22px;}
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sage-deep);}
+  .hero h1{font-size:54px;line-height:1.06;font-weight:800;letter-spacing:-0.03em;margin-bottom:20px;}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue-deep),var(--lav-deep));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p{font-size:17px;color:var(--ink-soft);max-width:480px;margin-bottom:34px;line-height:1.6;}
+  .hero-cta{display:flex;gap:14px;margin-bottom:40px;}
+  .btn-lg{padding:15px 28px;font-size:15px;}
+  .hero-search{display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--line);
+    border-radius:16px;padding:8px 8px 8px 18px;max-width:460px;box-shadow:var(--shadow);}
+  .hero-search input{border:none;outline:none;flex:1;font-size:14.5px;font-family:inherit;background:transparent;}
+  .hero-search button{background:var(--ink);color:#fff;padding:10px 18px;border-radius:11px;font-size:14px;font-weight:600;}
+  .hero-stats{display:flex;gap:30px;margin-top:36px;}
+  .hero-stats div b{display:block;font-size:22px;font-weight:800;font-family:'Manrope',sans-serif;}
+  .hero-stats div span{font-size:12.5px;color:var(--ink-soft);}
+
+  .hero-visual{position:relative;height:440px;}
+  .orb{position:absolute;border-radius:50%;filter:blur(0px);}
+  .orb-a{width:260px;height:260px;background:var(--blue);top:10px;right:40px;animation:float 7s ease-in-out infinite;}
+  .orb-b{width:170px;height:170px;background:var(--lav);bottom:20px;right:140px;animation:float 6s ease-in-out infinite reverse;}
+  .orb-c{width:130px;height:130px;background:var(--sage);top:140px;right:230px;animation:float 8s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+  .float-card{position:absolute;background:var(--white);border-radius:16px;box-shadow:var(--shadow-hover);padding:14px 16px;
+    display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;animation:bob 5s ease-in-out infinite;}
+  .float-card .dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px;}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .fc1{top:40px;left:0;}
+  .fc2{bottom:80px;left:30px;animation-delay:1s;}
+  .fc3{top:230px;right:10px;animation-delay:2s;}
+
+  /* ---------- Section shared ---------- */
+  section{padding:64px 0;}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px;}
+  .section-head h2{font-size:28px;font-weight:800;letter-spacing:-0.02em;}
+  .section-head p{color:var(--ink-soft);font-size:14.5px;margin-top:6px;}
+  .see-all{font-size:13.5px;font-weight:600;color:var(--blue-deep);display:flex;align-items:center;gap:5px;}
+
+  .tabs{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap;}
+  .tab{padding:9px 18px;border-radius:999px;font-size:13.5px;font-weight:600;border:1px solid var(--line);color:var(--ink-soft);}
+  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .course-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    transition:transform .25s ease, box-shadow .25s ease;cursor:pointer;}
+  .course-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);}
+  .thumb{height:128px;display:flex;align-items:center;justify-content:center;position:relative;}
+  .thumb .badge{position:absolute;top:10px;left:10px;background:rgba(255,255,255,0.92);font-size:11px;font-weight:700;
+    padding:5px 10px;border-radius:999px;}
+  .thumb .glyph{font-size:38px;}
+  .course-body{padding:16px 18px 18px;}
+  .provider{font-size:11.5px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em;}
+  .course-title{font-size:15px;font-weight:700;margin:6px 0 10px;line-height:1.35;}
+  .course-meta{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--ink-soft);}
+  .rating{display:flex;align-items:center;gap:4px;color:#C9962B;font-weight:700;}
+  .free-tag{font-size:11.5px;font-weight:700;color:var(--sage-deep);background:var(--sage);padding:4px 9px;border-radius:999px;}
+
+  /* category band */
+  .cat-band{background:var(--gray);}
+  .grid-6{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;}
+  .cat-card{background:var(--white);border-radius:16px;padding:20px 16px;text-align:center;border:1px solid var(--line);
+    transition:transform .2s, box-shadow .2s;}
+  .cat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .cat-ring{width:52px;height:52px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:22px;}
+  .cat-card h4{font-size:13.5px;font-weight:700;}
+  .cat-card span{font-size:11.5px;color:var(--ink-soft);}
+
+  /* Why choose */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .why-card{padding:28px;border-radius:var(--radius);border:1px solid var(--line);}
+  .why-card .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:21px;margin-bottom:18px;}
+  .why-card h3{font-size:17px;font-weight:700;margin-bottom:8px;}
+  .why-card p{font-size:13.5px;color:var(--ink-soft);line-height:1.6;}
+
+  /* testimonials */
+  .testi{background:var(--lav);}
+  .testi-card{background:var(--white);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);}
+  .testi-card p{font-size:14.5px;line-height:1.65;color:var(--ink);margin-bottom:18px;}
+  .testi-who{display:flex;align-items:center;gap:12px;}
+  .avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px;}
+  .testi-who b{font-size:13.5px;display:block;}
+  .testi-who span{font-size:12px;color:var(--ink-soft);}
+
+  /* certificate preview */
+  .cert-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+  .certificate{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:34px;position:relative;
+    box-shadow:var(--shadow-hover);background-image:radial-gradient(circle at top right, var(--blue) 0%, transparent 55%);}
+  .certificate .seal{position:absolute;bottom:28px;right:28px;width:64px;height:64px;border-radius:50%;
+    background:conic-gradient(var(--blue-deep),var(--lav-deep),var(--sage-deep),var(--blue-deep));display:grid;place-items:center;}
+  .certificate .seal span{width:52px;height:52px;border-radius:50%;background:var(--white);display:grid;place-items:center;font-size:20px;font-weight:800;}
+  .certificate .cname{font-size:11px;letter-spacing:.12em;color:var(--ink-soft);text-transform:uppercase;font-weight:700;margin-bottom:18px;}
+  .certificate h3{font-size:13px;color:var(--ink-soft);font-weight:500;margin-bottom:4px;}
+  .certificate .recip{font-size:26px;font-weight:800;font-family:'Manrope',sans-serif;margin-bottom:14px;}
+  .certificate .course{font-size:15px;font-weight:600;color:var(--blue-deep);margin-bottom:20px;}
+  .certificate .meta-row{display:flex;gap:28px;font-size:11.5px;color:var(--ink-soft);}
+  .certificate .meta-row b{display:block;color:var(--ink);font-size:12.5px;}
+
+  /* FAQ */
+  .faq-item{border-bottom:1px solid var(--line);padding:20px 0;cursor:pointer;}
+  .faq-q{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px;}
+  .faq-q .plus{font-size:18px;color:var(--ink-soft);transition:transform .2s;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;font-size:14px;color:var(--ink-soft);line-height:1.6;}
+  .faq-item.open .faq-a{max-height:120px;padding-top:12px;}
+
+  /* footer */
+  footer{background:var(--ink);color:#fff;padding:60px 0 28px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:32px;margin-bottom:44px;}
+  .foot-brand .ring-c{background:conic-gradient(#fff 0deg 270deg, rgba(255,255,255,.25) 270deg 360deg);}
+  .foot-brand .ring-c span{background:var(--ink);color:#fff;}
+  .foot-brand p{color:rgba(255,255,255,.6);font-size:13.5px;margin-top:14px;max-width:230px;line-height:1.6;}
+  footer h5{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.45);margin-bottom:16px;}
+  footer li{list-style:none;margin-bottom:10px;}
+  footer a{font-size:13.5px;color:rgba(255,255,255,.8);transition:color .2s;}
+  footer a:hover{color:#fff;}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;display:flex;justify-content:space-between;
+    font-size:12.5px;color:rgba(255,255,255,.5);}
+
+  @media(max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{display:none;}
+    .grid-4{grid-template-columns:repeat(2,1fr);}
+    .grid-6{grid-template-columns:repeat(3,1fr);}
+    .grid-3{grid-template-columns:1fr;}
+    .cert-wrap{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+    .hero h1{font-size:38px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="brand"><div class="ring-c"><span>C</span></div>CoreC</div>
+    <div class="nav-links">
+      <a href="#categories">Categories</a>
+      <a href="#courses">Courses</a>
+      <a href="#certificate">Certificates</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-pill">🌐 English</div>
+      <a class="btn btn-ghost">Log in</a>
+      <a class="btn btn-primary">Sign up free</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">100% free courses · certificates included</div>
+      <h1>Learn without limits.<br><em>Earn</em> without cost.</h1>
+      <p>Professional courses in tech, AI, security and data — taught well, tracked clearly, and capped off with a certificate that means something.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg">Start learning free</a>
+        <a class="btn btn-ghost btn-lg">Browse courses</a>
+      </div>
+      <div class="hero-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Try “Python for Data Science” or “Ethical Hacking”">
+        <button>Search</button>
+      </div>
+      <div class="hero-stats">
+        <div><b>1,200+</b><span>Free courses</span></div>
+        <div><b>340K</b><span>Learners</span></div>
+        <div><b>7</b><span>Languages</span></div>
+        <div><b>98%</b><span>Would recommend</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="orb orb-c"></div>
+      <div class="float-card fc1"><div class="dot" style="background:var(--sage)">🧠</div>AI Fundamentals<br><span style="font-weight:500;color:var(--ink-soft)">68% complete</span></div>
+      <div class="float-card fc2"><div class="dot" style="background:var(--blue)">🛡️</div>Cybersecurity Basics<br><span style="font-weight:500;color:var(--ink-soft)">Certificate earned</span></div>
+      <div class="float-card fc3"><div class="dot" style="background:var(--lav)">📊</div>Power BI Essentials<br><span style="font-weight:500;color:var(--ink-soft)">New lesson</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="courses">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2>Featured courses</h2><p>Hand-picked by our team, refreshed weekly.</p></div>
+      <a class="see-all">See all →</a>
+    </div>
+    <div class="tabs">
+      <div class="tab active">Featured</div>
+      <div class="tab">Trending</div>
+      <div class="tab">New</div>
+      <div class="tab">AI Picks</div>
+      <div class="tab">Top Rated</div>
+    </div>
+    <div class="grid-4" id="course-grid"></div>
+  </div>
+</section>
+
+<section class="cat-band" id="categories">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2>Popular categories</h2><p>Six paths, hundreds of courses each.</p></div>
+    </div>
+    <div class="grid-6" id="cat-grid"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2>Why choose CoreC</h2><p>Built like a paid platform. Priced like nothing.</p></div>
+    </div>
+    <div class="grid-3" id="why-grid"></div>
+  </div>
+</section>
+
+<section class="testi">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2>Student success stories</h2><p>Real learners, real outcomes.</p></div>
+    </div>
+    <div class="grid-3" id="testi-grid"></div>
+  </div>
+</section>
+
+<section id="certificate">
+  <div class="wrap cert-wrap">
+    <div>
+      <div class="eyebrow" style="background:var(--blue);color:var(--blue-deep)">Free certificate</div>
+      <h2 style="font-size:30px;font-weight:800;margin-bottom:14px;letter-spacing:-0.02em;">A certificate worth putting on LinkedIn</h2>
+      <p style="color:var(--ink-soft);font-size:14.5px;line-height:1.7;max-width:440px;margin-bottom:20px;">
+        Finish the final assessment and your certificate generates instantly — complete with a verification QR code and a unique certificate ID, ready to download as a PDF or share directly.
+      </p>
+      <a class="btn btn-primary btn-lg">See a sample course</a>
+    </div>
+    <div class="certificate">
+      <div class="cname">CoreC · Certificate of Completion</div>
+      <h3>This certifies that</h3>
+      <div class="recip">Aanya Sharma</div>
+      <div class="course">has completed Google Data Analytics</div>
+      <div class="meta-row">
+        <div><b>June 28, 2026</b>Date</div>
+        <div><b>CRC-88421-IN</b>Certificate ID</div>
+      </div>
+      <div class="seal"><span>C</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap" style="max-width:760px;">
+    <div class="section-head"><div><h2>Frequently asked questions</h2></div></div>
+    <div id="faq-list"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand"><div class="ring-c"><span>C</span></div>CoreC</div>
+        <p>Free, professional courses with real certificates — in your language, at your pace.</p>
+      </div>
+      <div><h5>Learn</h5><ul>
+        <li><a href="#">All courses</a></li><li><a href="#">Categories</a></li><li><a href="#">Certificates</a></li><li><a href="#">For teams</a></li>
+      </ul></div>
+      <div><h5>Company</h5><ul>
+        <li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Contact</a></li>
+      </ul></div>
+      <div><h5>Support</h5><ul>
+        <li><a href="#">Help center</a></li><li><a href="#">Accessibility</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li>
+      </ul></div>
+      <div><h5>Language</h5><ul>
+        <li><a href="#">English</a></li><li><a href="#">हिन्दी</a></li><li><a href="#">मराठी</a></li><li><a href="#">Español</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 CoreC. All rights reserved.</span>
+      <span>Made for learners everywhere.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const courses = [
+  {p:"GOOGLE", t:"Google Data Analytics", g:"📈", bg:"var(--blue)", badge:"Featured", rating:"4.8", students:"52K"},
+  {p:"AI", t:"Prompt Engineering Fundamentals", g:"🤖", bg:"var(--lav)", badge:"AI Pick", rating:"4.9", students:"38K"},
+  {p:"CYBER SECURITY", t:"Ethical Hacking Essentials", g:"🛡️", bg:"var(--sage)", badge:"Trending", rating:"4.7", students:"44K"},
+  {p:"PROGRAMMING", t:"Python for Beginners", g:"🐍", bg:"var(--blue)", badge:"New", rating:"4.9", students:"71K"},
+  {p:"DATA SCIENCE", t:"Power BI Essentials", g:"📊", bg:"var(--lav)", badge:"Top Rated", rating:"4.8", students:"29K"},
+  {p:"GOOGLE", t:"Google UX Design", g:"🎨", bg:"var(--sage)", badge:"Featured", rating:"4.8", students:"33K"},
+  {p:"IT", t:"AWS Cloud Practitioner", g:"☁️", bg:"var(--blue)", badge:"Trending", rating:"4.7", students:"41K"},
+  {p:"AI", t:"Machine Learning Basics", g:"🧠", bg:"var(--lav)", badge:"AI Pick", rating:"4.9", students:"58K"},
+];
+document.getElementById('course-grid').innerHTML = courses.map(c => `
+  <div class="course-card">
+    <div class="thumb" style="background:${c.bg}">
+      <span class="badge">${c.badge}</span>
+      <span class="glyph">${c.g}</span>
+    </div>
+    <div class="course-body">
+      <div class="provider">${c.p}</div>
+      <div class="course-title">${c.t}</div>
+      <div class="course-meta">
+        <span class="rating">★ ${c.rating}</span>
+        <span>${c.students} learners</span>
+      </div>
+      <div style="margin-top:10px;"><span class="free-tag">Free · Certificate</span></div>
+    </div>
+  </div>
+`).join('');
+
+const cats = [
+  {n:"Google",ic:"🔎",bg:"var(--blue)",c:"7 courses"},
+  {n:"Artificial Intelligence",ic:"🤖",bg:"var(--lav)",c:"9 courses"},
+  {n:"Cyber Security",ic:"🛡️",bg:"var(--sage)",c:"8 courses"},
+  {n:"Information Technology",ic:"☁️",bg:"var(--blue)",c:"7 courses"},
+  {n:"Programming",ic:"💻",bg:"var(--lav)",c:"10 courses"},
+  {n:"Data Science",ic:"📊",bg:"var(--sage)",c:"6 courses"},
+];
+document.getElementById('cat-grid').innerHTML = cats.map(c => `
+  <div class="cat-card">
+    <div class="cat-ring" style="background:${c.bg}">${c.ic}</div>
+    <h4>${c.n}</h4>
+    <span>${c.c}</span>
+  </div>
+`).join('');
+
+const whys = [
+  {ic:"🆓",bg:"var(--blue)",h:"Always free",p:"Every course, every lesson, every certificate — no paywalls, no trial periods, no surprise fees."},
+  {ic:"🌐",bg:"var(--lav)",h:"Learn in your language",p:"Full interface and subtitles in 7 languages, switchable instantly without losing your place."},
+  {ic:"📈",bg:"var(--sage)",h:"Progress that's tracked",p:"Streaks, completion percentages and learning hours, saved automatically as you go."},
+];
+document.getElementById('why-grid').innerHTML = whys.map(w => `
+  <div class="why-card">
+    <div class="ic" style="background:${w.bg}">${w.ic}</div>
+    <h3>${w.h}</h3>
+    <p>${w.p}</p>
+  </div>
+`).join('');
+
+const testis = [
+  {n:"Rahul Verma", role:"Now: Data Analyst", t:"sage-deep", q:"Finished the Google Data Analytics path in six weeks. The certificate got me a callback within a week of posting it."},
+  {n:"Mei Tanaka", role:"Now: SOC Analyst", t:"blue-deep", q:"Subtitles in Japanese made the cybersecurity content actually click for me. I went from zero to certified."},
+  {n:"Carlos Ruiz", role:"Now: ML Engineer", t:"lav-deep", q:"The progress dashboard kept me honest. Watching the streak grow was oddly motivating."},
+];
+document.getElementById('testi-grid').innerHTML = testis.map(t => `
+  <div class="testi-card">
+    <p>"${t.q}"</p>
+    <div class="testi-who">
+      <div class="avatar" style="background:var(--${t.t})">${t.n.split(' ').map(x=>x[0]).join('')}</div>
+      <div><b>${t.n}</b><span>${t.role}</span></div>
+    </div>
+  </div>
+`).join('');
+
+const faqs = [
+  {q:"Is CoreC really free?", a:"Yes — every course, lesson, and certificate on CoreC is completely free, with no hidden fees or trial limits."},
+  {q:"Are the certificates recognized?", a:"Certificates include a unique ID and QR code for verification, and are formatted for easy LinkedIn sharing."},
+  {q:"Which languages are supported?", a:"The full interface and course subtitles are available in English, Hindi, Marathi, French, Spanish, Japanese and Korean."},
+  {q:"Can I learn at my own pace?", a:"Yes, all progress saves automatically, so you can pick up exactly where you left off on any device."},
+];
+document.getElementById('faq-list').innerHTML = faqs.map((f,i) => `
+  <div class="faq-item${i===0?' open':''}" onclick="this.classList.toggle('open')">
+    <div class="faq-q"><span>${f.q}</span><span class="plus">+</span></div>
+    <div class="faq-a">${f.a}</div>
+  </div>
+`).join('');
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
